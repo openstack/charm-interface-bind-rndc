@@ -52,6 +52,11 @@ class BindRNDCRequires(RelationBase):
             return True
         return False
 
+    def register_masters(self, rndc_address):
+        for conv in self.conversations():
+            conv.set_remote('rndc-address', rndc_address)
+            conv.set_local('rndc-address', rndc_address)
+
     @property
     def rndc_info(self):
         """Get RNDC connection information from DNS Slave
@@ -102,5 +107,5 @@ class BindRNDCRequires(RelationBase):
             values.append({
                 # Unit scoped relation so only one unit per conversation.
                 'unit': list(conv.units)[0],
-                'address': conv.get_remote('private-address')})
+                'address': conv.get_remote('rndc-address')})
         return values

@@ -41,8 +41,13 @@ class BindRNDCProvides(RelationBase):
             conv.set_remote('rndckey', rndckey)
             conv.set_remote('algorithm', algorithm)
 
+    def register_slaves(self, rndc_address):
+        for conv in self.conversations():
+            conv.set_remote('rndc-address', rndc_address)
+            conv.set_local('rndc-address', rndc_address)
+
     def client_ips(self):
         ips = []
         for conv in self.conversations():
-            ips.append(conv.get_remote('private-address'))
+            ips.append(conv.get_remote('rndc-address'))
         return ips
